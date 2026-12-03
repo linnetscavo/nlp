@@ -1,0 +1,4 @@
+What is 2 + 2? Answer briefly.
+Use fetchURL to open https://example.com/ and tell me the page title.
+Use fetchURL to open https://www.rfc-editor.org/rfc/rfc9110.pdf and tell me what the tool returns.
+/exit

@@ -1,0 +1,28 @@
+services:
+  vllm:
+    image: vllm/vllm-openai-cpu:v0.34.0
+    ports:
+      - "127.0.0.1:8000:8000"
+    shm_size: 1gb
+    environment:
+      VLLM_CPU_KVCACHE_SPACE: "1"
+      HF_HUB_DISABLE_XET: "1"
+    volumes:
+      - huggingface:/root/.cache/huggingface
+    command:
+      - ${VLLM_MODEL:-Qwen/Qwen2.5-0.5B-Instruct}
+      - --dtype
+      - float32
+      - --enforce-eager
+      - --max-model-len
+      - "4096"
+      - --max-num-seqs
+      - "1"
+      - --max-num-batched-tokens
+      - "512"
+      - --enable-auto-tool-choice
+      - --tool-call-parser
+      - hermes
+
+volumes:
+  huggingface:

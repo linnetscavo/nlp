@@ -1,0 +1,24 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "messages": [
+    {"role": "system", "content": "Use fetchURL when asked to open a URL."},
+    {"role": "user", "content": "Use fetchURL to open https://example.com/ and tell me its title."}
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "fetchURL",
+        "description": "Fetch the HTML of the public URL supplied by the user.",
+        "parameters": {
+          "type": "object",
+          "properties": {"url": {"type": "string", "description": "The exact URL typed by the user."}},
+          "required": ["url"]
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto",
+  "temperature": 0,
+  "max_tokens": 128
+}
